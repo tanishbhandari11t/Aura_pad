@@ -1,0 +1,35 @@
+{
+  "name": "aura-pad-client",
+  "version": "1.0.0",
+  "description": "Aura-Pad - Real-time collaborative coding interface",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "collaboration",
+    "real-time",
+    "code-editor",
+    "cyberpunk"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "@vitejs/plugin-react": "^5.1.4",
+    "autoprefixer": "^10.4.24",
+    "framer-motion": "^12.34.0",
+    "lucide-react": "^0.563.0",
+    "postcss": "^8.5.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "socket.io-client": "^4.8.3",
+    "tailwindcss": "^4.1.18",
+    "three": "^0.182.0",
+    "vite": "^7.3.1"
+  }
+}
