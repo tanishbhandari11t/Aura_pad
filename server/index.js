@@ -7,14 +7,20 @@ const app = express();
 const server = http.createServer(app);
 
 // Configure CORS for Socket.io
+const ALLOWED_ORIGINS = process.env.CLIENT_URL 
+  ? [process.env.CLIENT_URL, 'http://localhost:5173', 'http://localhost:3000']
+  : '*';
+
 const io = new Server(server, {
   cors: {
-    origin: ['http://localhost:5173', 'http://localhost:3000'],
+    origin: ALLOWED_ORIGINS,
     methods: ['GET', 'POST'],
   },
 });
 
-app.use(cors());
+app.use(cors({
+  origin: ALLOWED_ORIGINS,
+}));
 
 // Room Management - The Neural Link Core
 // roomId -> { files: Map<filename, {content, language}>, users: Map<socketId, username>, activeFile: string }
@@ -240,7 +246,7 @@ app.get('/room/:roomId', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
 ║                                                          ║
